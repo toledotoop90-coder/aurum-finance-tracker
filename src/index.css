@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-aurum-gold: #D4AF37;
+  --color-aurum-gold-light: #F4CF57;
+  --color-aurum-gold-dark: #AA8C2C;
+  --color-aurum-black: #0A0A0A;
+  --color-aurum-dark: #121212;
+  --color-aurum-gray: #1E1E1E;
+  --color-aurum-text: #E0E0E0;
+
+  --font-sans: 'Inter', sans-serif;
+}
+
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-aurum-gray/40 backdrop-blur-xl border border-white/5 rounded-xl shadow-2xl relative overflow-hidden;
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-panel::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 transition-opacity duration-300 pointer-events-none;
+  }
+
+  .glass-panel:hover::before {
+    @apply opacity-100;
+  }
+
+  .input-field {
+    @apply bg-aurum-black/50 border border-white/10 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:border-aurum-gold/50 focus:ring-1 focus:ring-aurum-gold/50 outline-none transition-all duration-300 backdrop-blur-sm;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-aurum-gold-dark to-aurum-gold text-black font-bold px-6 py-2 rounded-lg shadow-lg hover:shadow-aurum-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 relative overflow-hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    @apply absolute inset-0 bg-white/20 translate-y-full skew-y-12 transition-transform duration-300;
+  }
+
+  .btn-primary:hover::after {
+    @apply translate-y-0;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Custom Scrollbar for 'pro' feel */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-aurum-black;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-white/20 hover:bg-aurum-gold/60 rounded-full transition-colors border border-black/20;
+  }
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.stagger-1 {
+  animation-delay: 100ms;
+}
+
+.stagger-2 {
+  animation-delay: 200ms;
+}
+
+.stagger-3 {
+  animation-delay: 300ms;
+}
+
+.stagger-4 {
+  animation-delay: 400ms;
+}
